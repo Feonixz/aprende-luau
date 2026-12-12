@@ -1,0 +1,48 @@
+Licencia Dual — Aprende Luau (feonixz)
+======================================================================
+
+Este proyecto utiliza una licencia dual para separar el código fuente
+de la plataforma del contenido educativo (lecciones, textos y diagramas):
+
+1. CÓDIGO FUENTE (HTML, CSS, JavaScript, Intérprete Luau y Sandbox 3D):
+   Licencia MIT (texto completo abajo).
+   Nota: El bloque embebido de Three.js r128 se distribuye bajo su propia
+   licencia MIT (© 2010–2021 three.js authors).
+
+2. CONTENIDO EDUCATIVO (las 73 lecciones, explicaciones, tablas, retos,
+   diagramas SVG y Práctica Final):
+   Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional
+   (CC BY-NC-SA 4.0)
+   https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
+
+   - Atribución (BY): Debes dar crédito adecuado al autor (Feonixz) e
+     indicar el enlace al repositorio original.
+   - NoComercial (NC): No puedes utilizar el contenido educativo con
+     fines comerciales (venta de cursos, paquetes de pago, etc.) sin
+     autorización previa del autor.
+   - CompartirIgual (SA): Si remezclas, transformas o creas a partir del
+     material, debes distribuir tu contribución bajo la misma licencia.
+
+======================================================================
+MIT License (para el código fuente)
+======================================================================
+
+Copyright (c) 2026 Feonixz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

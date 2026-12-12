@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://feonixz.github.io/aprende-luau/sitemap.xml
