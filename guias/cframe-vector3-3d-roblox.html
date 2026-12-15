@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Vector3 y CFrame en Roblox Studio: Posición y Rotación 3D en Luau — Aprende Luau</title>
+  <meta name="description" content="Domina Vector3 (Magnitude, Unit, Lerp) y CFrame (CFrame.new, CFrame.Angles, CFrame.lookAt, LookVector) en Roblox Studio explicado paso a paso en español.">
+  <link rel="canonical" href="https://feonixz.github.io/aprende-luau/guias/cframe-vector3-3d-roblox.html">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Vector3 y CFrame en Roblox Studio: Posición y Rotación 3D en Luau">
+  <meta property="og:description" content="Domina Vector3 (Magnitude, Unit, Lerp) y CFrame (CFrame.new, CFrame.Angles, CFrame.lookAt, LookVector) en Roblox Studio explicado paso a paso en español.">
+  <meta property="og:url" content="https://feonixz.github.io/aprende-luau/guias/cframe-vector3-3d-roblox.html">
+  <meta property="og:image" content="https://feonixz.github.io/aprende-luau/assets/og-image.png">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Aprende Luau">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vector3 y CFrame en Roblox Studio: Posición y Rotación 3D en Luau">
+  <meta name="twitter:description" content="Domina Vector3 (Magnitude, Unit, Lerp) y CFrame (CFrame.new, CFrame.Angles, CFrame.lookAt, LookVector) en Roblox Studio explicado paso a paso en español.">
+  <meta name="twitter:image" content="https://feonixz.github.io/aprende-luau/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Vector3 y CFrame en Roblox Studio: Posición y Rotación 3D en Luau","description":"Domina Vector3 (Magnitude, Unit, Lerp) y CFrame (CFrame.new, CFrame.Angles, CFrame.lookAt, LookVector) en Roblox Studio explicado paso a paso en español.","inLanguage":"es","dateModified":"2026-12-14","image":"https://feonixz.github.io/aprende-luau/assets/og-image.png","author":{"@type":"Person","name":"Feonixz"},"publisher":{"@type":"Organization","name":"Aprende Luau","url":"https://feonixz.github.io/aprende-luau/","logo":{"@type":"ImageObject","url":"https://feonixz.github.io/aprende-luau/assets/logo-512.png","width":512,"height":512}},"mainEntityOfPage":"https://feonixz.github.io/aprende-luau/guias/cframe-vector3-3d-roblox.html"}</script>
+  <style>
+:root{--bg:#f4f6fb;--surface:#ffffff;--surface-2:#f8fafd;--border:#e2e8f0;--ink:#0b1220;--ink-2:#334155;--ink-3:#64748b;--accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:rgba(37,99,235,.09);--code-bg:#0b101b;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#070a12;--surface:#0e1422;--surface-2:#131b2e;--border:rgba(148,163,184,.16);--ink:#f8fafc;--ink-2:#cbd5e1;--ink-3:#94a3b8;--accent:#38bdf8;--accent-hover:#7dd3fc;--accent-soft:rgba(56,189,248,.12)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 72px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:28px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:34px 32px;box-shadow:0 6px 24px -10px rgba(15,23,42,.08)}
+.badge{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 12px/1.3 var(--font-mono);margin-bottom:14px}
+h1{margin:0 0 14px;font-size:clamp(1.75rem,3.6vw,2.35rem);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+h2{margin:30px 0 12px;font-size:1.25rem;letter-spacing:-.02em}
+p{margin:0 0 16px;color:var(--ink-2)}
+ol,ul{margin:0 0 18px;padding-left:22px;color:var(--ink-2)}
+li{margin-bottom:8px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;background:var(--accent);color:#fff !important;font-weight:700;font-size:14px;text-decoration:none !important}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink) !important;font-weight:600;font-size:14px;text-decoration:none !important}
+.code-wrap{background:var(--code-bg);border-radius:14px;overflow:hidden;margin:18px 0 26px;border:1px solid rgba(148,163,184,.2)}
+.code-head{padding:10px 16px;background:#111827;border-bottom:1px solid rgba(255,255,255,.08);color:#94a3b8;font:600 12px/1.3 var(--font-mono)}
+pre{margin:0;padding:18px;overflow-x:auto;color:#e2e8f0;font:13.5px/1.65 var(--font-mono);tab-size:2}
+.grid-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+.mini-card{display:block;padding:18px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);text-decoration:none !important;transition:border-color .16s ease,transform .16s ease}
+.mini-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mini-card strong{display:block;margin:6px 0 4px;font-size:15px}
+.mini-card span{font-size:13px;color:var(--ink-3)}
+footer{margin-top:32px;text-align:center;font-size:13px;color:var(--ink-3)}
+@media (max-width:640px){.card{padding:24px 18px}.btn-primary,.btn-sec{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon-96.png" alt="Logo Aprende Luau">
+        <span>Aprende Luau</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="./index.html">Todas las guías</a>
+        <a href="../index.html#tema-45">Ir al compilador</a>
+        <a href="https://github.com/Feonixz/aprende-luau" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <span class="badge">Nivel 6 · 3D y Física</span>
+      <h1>Vector3 y CFrame en Roblox Studio: Posición y Rotación 3D en Luau</h1>
+      <p>Vector3 representa una posición o tamaño en 3D (X, Y, Z), mientras que CFrame combina posición Y rotación 3D en una sola matriz. Entender ambos desbloquea teletransportes, cámaras, proyectiles y rotación precisa.</p>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="../index.html#tema-45">Abrir Lección 45 interactiva (CFrames 3D) →</a>
+        <a class="btn-sec" href="../index.html#tema-39">Ver Lección 39: Vector3 a fondo</a>
+      </div>
+
+      <h2>Paso a paso en Roblox Studio</h2>
+      <ol>
+        <li>Usa (posA - posB).Magnitude para medir la distancia exacta entre dos objetos en studs.</li>
+        <li>Usa CFrame.lookAt(posicion, objetivo) para orientar una pieza o cámara mirando hacia un jugador.</li>
+        <li>Usa CFrame.Angles(0, math.rad(90), 0) convirtiendo siempre grados a radianes con math.rad().</li>
+        <li>Usa parte.CFrame.LookVector para obtener la dirección hacia adelante de cualquier objeto.</li>
+      </ol>
+
+      <h2>Ejemplo listo para copiar y probar</h2>
+      <div class="code-wrap">
+        <div class="code-head">ServerScriptService/Torreta3D.luau</div>
+        <pre><code>local torreta = workspace:WaitForChild("Torreta")
+local objetivo = workspace:WaitForChild("Objetivo")
+
+-- 1. Distancia entre dos puntos con Vector3.Magnitude
+local distancia = (objetivo.Position - torreta.Position).Magnitude
+print("Distancia al objetivo:", math.round(distancia), "studs")
+
+-- 2. Apuntar la torreta hacia el objetivo con CFrame.lookAt
+torreta.CFrame = CFrame.lookAt(torreta.Position, objetivo.Position)
+
+-- 3. Colocar un proyectil 5 studs delante de la torreta
+local puntoDisparo = torreta.CFrame * CFrame.new(0, 0, -5)
+print("Punto frontal listo:", puntoDisparo.Position)</code></pre>
+      </div>
+
+      <h2>Errores frecuentes y cómo evitarlos</h2>
+      <ul>
+        <li>Pasar grados (90) directamente a CFrame.Angles en vez de math.rad(90).</li>
+        <li>En Roblox el eje "hacia adelante" en CFrame local es -Z (por eso CFrame.new(0, 0, -5) avanza hacia adelante).</li>
+        <li>Intentar modificar parte.Position.X = 10: Vector3 es inmutable, debes asignar un nuevo Vector3.new().</li>
+      </ul>
+
+      <h2>Sigue practicando en el curso interactivo</h2>
+      <p>Esta guía es un resumen rápido para consulta. En la plataforma principal tienes <strong>73 lecciones completas</strong>, compilador de Luau en vivo, Quiz por niveles y Sandbox 3D gratis.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="../index.html#tema-45">Practicar esta lección en vivo →</a>
+        <a class="btn-sec" href="../index.html">Abrir curso completo (73 lecciones)</a>
+      </div>
+
+      <h2>Otras guías de Luau en español</h2>
+      <div class="grid-links">
+        <a class="mini-card" href="./datastore-roblox-studio.html"><span class="badge" style="margin-bottom:6px">Nivel 4–5 · Producción</span><strong>DataStoreService en Roblox Studio: Cómo Guardar Datos en Luau</strong><span>Ver guía práctica →</span></a>
+        <a class="mini-card" href="./remote-event-remotefunction-luau.html"><span class="badge" style="margin-bottom:6px">Nivel 3 · Sistemas de Studio</span><strong>RemoteEvent y RemoteFunction en Roblox Studio (Cliente-Servidor)</strong><span>Ver guía práctica →</span></a>
+        <a class="mini-card" href="./tweenservice-roblox-studio.html"><span class="badge" style="margin-bottom:6px">Nivel 6 · Avanzado</span><strong>TweenService en Roblox Studio: Animaciones Suaves en Luau</strong><span>Ver guía práctica →</span></a>
+      </div>
+    </main>
+
+    <footer>
+      Aprende Luau · Guía gratuita y no oficial de Luau y Roblox Studio · <a href="../index.html">Inicio</a> · <a href="./index.html">Índice de guías</a>
+    </footer>
+  </div>
+</body>
+</html>
